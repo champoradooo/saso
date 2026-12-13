@@ -598,6 +598,7 @@ function EditCaseModal({
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
+
   const update = (key, value) => {
     setForm((prev) => ({
       ...prev,
@@ -960,6 +961,41 @@ function AddCaseModal({ onClose, onSaved }) {
 
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  const [nextCaseNumber, setNextCaseNumber] = useState("");
+  const [caseNumberLoading, setCaseNumberLoading] = useState(true);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    const loadNextCaseNumber = async () => {
+      try {
+        const response = await api.get(
+          "/discipline/cases/next-case-number/"
+        );
+
+        const number =
+          response?.next_case_number ||
+          response?.data?.next_case_number ||
+          "";
+
+        if (isMounted) {
+          setNextCaseNumber(number);
+        }
+      } catch (err) {
+        console.error("Unable to load next case number:", err);
+      } finally {
+        if (isMounted) {
+          setCaseNumberLoading(false);
+        }
+      }
+    };
+
+    loadNextCaseNumber();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   useEffect(() => {
     const loadStudents = async () => {
@@ -1124,7 +1160,7 @@ function AddCaseModal({ onClose, onSaved }) {
               </label>
 
               <Input
-                value="Auto-generated"
+                value={caseNumberLoading ? "Loading..." : nextCaseNumber || "Unavailable"}
                 disabled
                 className="mt-1.5"
               />
@@ -1330,7 +1366,7 @@ function AddCaseModal({ onClose, onSaved }) {
 
             <Button
               type="submit"
-              disabled={saving}
+              disabled={saving || caseNumberLoading || !nextCaseNumber}
             >
               {saving ? "Recording..." : "Record Case"}
             </Button>

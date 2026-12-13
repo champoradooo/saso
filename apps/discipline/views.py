@@ -141,6 +141,16 @@ class DisciplinaryCaseViewSet(viewsets.ModelViewSet):
         return qs
 
     # =====================================================
+    @action(
+        detail=False,
+        methods=["get"],
+        url_path="next-case-number",
+    )
+    def next_case_number(self, request):
+        next_number = DisciplinaryCase.generate_case_number()
+        return Response({
+            "next_case_number": next_number
+        })
     # STUDENT DISCIPLINE HISTORY
     # =====================================================
 
