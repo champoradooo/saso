@@ -1,4 +1,4 @@
-import {
+﻿import {
   Fragment,
   useEffect,
   useMemo,
@@ -1605,7 +1605,7 @@ export default function LostAndFound() {
               value={
                 itemForm.date_filing
               }
-              disabled={saving}
+              disabled={saving || isEditing}
               onChange={(event) =>
                 updateForm(
                   'date_filing',
@@ -1627,7 +1627,7 @@ export default function LostAndFound() {
               value={
                 itemForm.name
               }
-              disabled={saving}
+              disabled={saving || isEditing}
               onChange={(event) =>
                 updateForm(
                   'name',
@@ -1650,7 +1650,7 @@ export default function LostAndFound() {
               value={
                 itemForm.year_course
               }
-              disabled={saving}
+              disabled={saving || isEditing}
               onChange={(event) =>
                 updateForm(
                   'year_course',
@@ -1673,7 +1673,7 @@ export default function LostAndFound() {
               value={
                 itemForm.item
               }
-              disabled={saving}
+              disabled={saving || isEditing}
               onChange={(event) =>
                 updateForm(
                   'item',
@@ -1696,7 +1696,7 @@ export default function LostAndFound() {
               value={
                 itemForm.date_time
               }
-              disabled={saving}
+              disabled={saving || isEditing}
               onChange={(event) =>
                 updateForm(
                   'date_time',
@@ -1718,7 +1718,7 @@ export default function LostAndFound() {
               value={
                 itemForm.location
               }
-              disabled={saving}
+              disabled={saving || isEditing}
               onChange={(event) =>
                 updateForm(
                   'location',
@@ -1746,7 +1746,7 @@ export default function LostAndFound() {
               value={
                 itemForm.contact
               }
-              disabled={saving}
+              disabled={saving || isEditing}
               onChange={(event) =>
                 updateForm(
                   'contact',
@@ -2114,3 +2114,5 @@ function HistoryModal({
     </div>
   )
 }
+
+
